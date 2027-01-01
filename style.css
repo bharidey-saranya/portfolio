@@ -1769,84 +1769,216 @@ body {
 /* Paper-style Resume */
 .resume-sheet {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  max-width: 780px;
+  margin: 0 auto;
   line-height: 1.5;
   color: #1e293b;
+  text-align: left;
 }
 
 .resume-header {
   text-align: center;
   border-bottom: 2px solid #0f172a;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .resume-header h1 {
-  font-size: 1.8rem;
-  letter-spacing: 0.05em;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   color: #0f172a;
-  margin-bottom: 4px;
+  margin: 0 0 4px;
 }
 
 .resume-subtitle {
-  font-size: 1.1rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  color: #334155;
-  margin-bottom: 6px;
+  color: #0f766e;
+  margin-bottom: 8px;
 }
 
 .resume-contact-line {
-  font-size: 0.88rem;
-  color: #64748b;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.resume-contact-links {
+  margin-top: 3px;
+}
+
+.resume-contact-line a {
+  color: #0369a1;
+  text-decoration: none;
+}
+
+.resume-contact-line a:hover {
+  text-decoration: underline;
+}
+
+.resume-sep {
+  color: #94a3b8;
+  user-select: none;
 }
 
 .resume-section {
   margin-bottom: 16px;
 }
 
+.resume-section-last {
+  margin-bottom: 0;
+}
+
 .resume-sec-title {
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: #0f172a;
-  border-bottom: 1px solid #cbd5e1;
-  padding-bottom: 4px;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 3px;
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 
-.resume-section p {
-  font-size: 0.88rem;
+.resume-summary {
+  font-size: 0.855rem;
   color: #334155;
+  line-height: 1.55;
+  margin: 0;
 }
 
 .resume-skills-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.88rem;
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 6px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  align-items: baseline;
+}
+
+.resume-skill-label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.resume-skill-value {
   color: #334155;
 }
 
 .resume-job {
   margin-bottom: 12px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.resume-job:last-child {
+  margin-bottom: 0;
 }
 
 .resume-job-header {
   display: flex;
   justify-content: space-between;
-  font-size: 0.92rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-size: 0.89rem;
   color: #0f172a;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
+}
+
+.resume-job-title {
+  flex: 1 1 auto;
+  min-width: 220px;
+}
+
+.resume-job-meta {
+  font-size: 0.81rem;
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.resume-project-link {
+  font-size: 0.79rem;
+  color: #0369a1;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.resume-project-link:hover {
+  text-decoration: underline;
+}
+
+.resume-project-stack {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-style: italic;
+  margin-bottom: 3px;
 }
 
 .resume-job ul {
+  margin: 4px 0 0;
   padding-left: 18px;
-  font-size: 0.86rem;
+  font-size: 0.835rem;
   color: #334155;
+  line-height: 1.48;
 }
 
 .resume-job ul li {
   margin-bottom: 3px;
+}
+
+.resume-sheet code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78rem;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.resume-strengths-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px 20px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.835rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .modal-body {
+    padding: 18px;
+  }
+
+  .resume-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .resume-skill-value {
+    margin-bottom: 6px;
+  }
+
+  .resume-job-meta,
+  .resume-project-link {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .resume-strengths-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ==========================================================================
@@ -2020,25 +2152,47 @@ body {
 }
 
 /* Print Stylesheet for Resume */
+@page {
+  margin: 0.45in;
+}
+
 @media print {
-  body * {
-    visibility: hidden;
+  html, body {
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
   }
-  #resume-modal, #resume-modal * {
-    visibility: visible;
+  body > *:not(#resume-modal) {
+    display: none !important;
   }
   #resume-modal {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: transparent;
-    padding: 0;
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
   .modal-dialog {
-    box-shadow: none;
-    border: none;
-    max-width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .modal-body {
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .resume-sheet {
+    max-width: 100% !important;
+  }
+  .resume-contact-line a,
+  .resume-project-link {
+    color: #0f172a !important;
+    text-decoration: none !important;
   }
   .modal-header, .toast-container, .navbar-wrapper {
     display: none !important;
