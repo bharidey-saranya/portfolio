@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initTypingEffect();
+  initProjectFilters();
   initApiPlayground();
   initProjectEndpointTriggers();
   initCopyButtons();
@@ -22,11 +23,11 @@ function initTypingEffect() {
   if (!typingElement) return;
 
   const roles = [
-    'PHP Backend Developer',
-    'RESTful API Specialist',
+    'PHP & Application Developer',
+    'Laravel & RESTful API Developer',
+    'Python & FastAPI Developer',
     'MySQL Query Optimizer',
-    'Healthcare & WMS Engineer',
-    'Node.js & Express Enthusiast'
+    'Full-Stack Application Builder'
   ];
 
   let roleIndex = 0;
@@ -191,29 +192,154 @@ const API_ENDPOINTS_DATA = {
     statusCode: '200 OK',
     statusClass: 'badge-success',
     latency: '11.8 ms',
-    driver: 'Node.js + Express + MySQL Auth',
+    driver: 'Node.js + Express + Prisma ORM',
     rateLimit: '20 req/min (Protected)',
+    panelTitle: 'Executed Prisma / SQL Query (RBAC Auth)',
     sql: `<span class="sql-kw">SELECT</span> 
     u.id, u.email, u.password_hash, u.full_name,
     r.role_name, r.permissions
 <span class="sql-kw">FROM</span> users u
 <span class="sql-kw">JOIN</span> user_roles ur <span class="sql-kw">ON</span> ur.user_id = u.id
 <span class="sql-kw">JOIN</span> roles r <span class="sql-kw">ON</span> r.id = ur.role_id
-<span class="sql-kw">WHERE</span> u.email = <span class="sql-val">'admin@schoolportal.edu'</span> 
+<span class="sql-kw">WHERE</span> u.email = <span class="sql-val">'admin@school.com'</span> 
 <span class="sql-kw">AND</span> u.status = <span class="sql-val">'ACTIVE'</span>;`,
     json: `<span class="json-brace">{</span>
   <span class="json-key">"status"</span>: <span class="json-num">200</span>,
   <span class="json-key">"success"</span>: <span class="json-bool">true</span>,
-  <span class="json-key">"application"</span>: <span class="json-str">"School Management System"</span>,
+  <span class="json-key">"application"</span>: <span class="json-str">"AcademiaPro School Management"</span>,
   <span class="json-key">"auth"</span>: <span class="json-brace">{</span>
     <span class="json-key">"tokenType"</span>: <span class="json-str">"Bearer"</span>,
     <span class="json-key">"accessToken"</span>: <span class="json-str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
     <span class="json-key">"expiresIn"</span>: <span class="json-num">86400</span>,
     <span class="json-key">"user"</span>: <span class="json-brace">{</span>
-      <span class="json-key">"id"</span>: <span class="json-num">1</span>,
       <span class="json-key">"role"</span>: <span class="json-str">"Admin"</span>,
-      <span class="json-key">"modules"</span>: [<span class="json-str">"Classes"</span>, <span class="json-str">"Attendance"</span>, <span class="json-str">"Exams"</span>, <span class="json-str">"Fees"</span>, <span class="json-str">"Reports"</span>]
+      <span class="json-key">"modulesCount"</span>: <span class="json-num">17</span>,
+      <span class="json-key">"modules"</span>: [<span class="json-str">"Attendance"</span>, <span class="json-str">"Timetable"</span>, <span class="json-str">"Exams"</span>, <span class="json-str">"Fees"</span>, <span class="json-str">"Reports"</span>]
     <span class="json-brace">}</span>
+  <span class="json-brace">}</span>
+<span class="json-brace">}</span>`
+  },
+
+  'endpoint-omnipost': {
+    statusCode: '200 OK',
+    statusClass: 'badge-success',
+    latency: '142.3 ms',
+    driver: 'FastAPI + asyncio.gather (5 Portals)',
+    rateLimit: '60 req/min (Validated)',
+    panelTitle: 'Async Multi-Platform Dispatch Pipeline',
+    sql: `<span class="sql-comment"># 1. Validate message (&lt;= 200 chars, exact single CTA URL)</span>
+<span class="sql-kw">assert</span> len(payload.message) &lt;= 200
+cta_url = extract_single_cta_url(payload.message)
+
+<span class="sql-comment"># 2. Fault-tolerant concurrent dispatch to 5 platforms</span>
+results = <span class="sql-kw">await</span> asyncio.gather(
+    telegram_driver.post(payload),   <span class="sql-comment"># Telegram Bot API</span>
+    discord_driver.post(payload),    <span class="sql-comment"># Discord Webhook API</span>
+    slack_driver.post(payload),      <span class="sql-comment"># Slack Incoming Webhook</span>
+    mastodon_driver.post(payload),   <span class="sql-comment"># Mastodon REST API v1</span>
+    reddit_driver.post(payload),     <span class="sql-comment"># Reddit OAuth2 API</span>
+    return_exceptions=<span class="sql-val">True</span>
+)`,
+    json: `<span class="json-brace">{</span>
+  <span class="json-key">"success"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"service"</span>: <span class="json-str">"OMNIPOST-AI Multi-Platform Broadcaster"</span>,
+  <span class="json-key">"cta_link"</span>: <span class="json-str">"https://ominipostai.vercel.app"</span>,
+  <span class="json-key">"summary"</span>: <span class="json-brace">{</span> <span class="json-key">"total"</span>: <span class="json-num">5</span>, <span class="json-key">"succeeded"</span>: <span class="json-num">5</span>, <span class="json-key">"failed"</span>: <span class="json-num">0</span> <span class="json-brace">}</span>,
+  <span class="json-key">"platforms"</span>: [
+    <span class="json-brace">{</span> <span class="json-key">"platform"</span>: <span class="json-str">"telegram"</span>, <span class="json-key">"status"</span>: <span class="json-str">"posted"</span>, <span class="json-key">"mode"</span>: <span class="json-str">"live"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"platform"</span>: <span class="json-str">"discord"</span>,  <span class="json-key">"status"</span>: <span class="json-str">"posted"</span>, <span class="json-key">"mode"</span>: <span class="json-str">"live"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"platform"</span>: <span class="json-str">"slack"</span>,    <span class="json-key">"status"</span>: <span class="json-str">"posted"</span>, <span class="json-key">"mode"</span>: <span class="json-str">"live"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"platform"</span>: <span class="json-str">"mastodon"</span>, <span class="json-key">"status"</span>: <span class="json-str">"posted"</span>, <span class="json-key">"mode"</span>: <span class="json-str">"live"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"platform"</span>: <span class="json-str">"reddit"</span>,   <span class="json-key">"status"</span>: <span class="json-str">"posted"</span>, <span class="json-key">"mode"</span>: <span class="json-str">"live"</span> <span class="json-brace">}</span>
+  ]
+<span class="json-brace">}</span>`
+  },
+
+  'endpoint-analysis': {
+    statusCode: '200 OK',
+    statusClass: 'badge-success',
+    latency: '42.1 ms',
+    driver: 'FastAPI + Gemini 3.1 Flash-Lite + LRU Cache',
+    rateLimit: '15 req/min (SSRF Protected)',
+    panelTitle: 'SSRF-Guarded Extraction & LLM Pipeline',
+    sql: `<span class="sql-comment"># 1. SSRF Defense: block loopback, RFC1918 &amp; metadata IPs</span>
+validate_safe_public_url(<span class="sql-val">"https://stripe.com"</span>)
+
+<span class="sql-comment"># 2. Check In-Memory LRU TTL Cache (1-hr TTL)</span>
+cached = analysis_cache.get(normalized_url)
+<span class="sql-kw">if not</span> cached:
+    <span class="sql-comment"># 3. Strip script/style/nav -&gt; 80-90% token reduction</span>
+    cleaned = extractor.fetch_and_clean(normalized_url, max_chars=7000)
+    <span class="sql-comment"># 4. Gemini structured JSON (temperature=0.2)</span>
+    cached = <span class="sql-kw">await</span> llm_service.analyze(cleaned)`,
+    json: `<span class="json-brace">{</span>
+  <span class="json-key">"success"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"cached"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"model"</span>: <span class="json-str">"gemini-3.1-flash-lite"</span>,
+  <span class="json-key">"website"</span>: <span class="json-str">"https://stripe.com/"</span>,
+  <span class="json-key">"analysis"</span>: <span class="json-brace">{</span>
+    <span class="json-key">"competitors"</span>: [<span class="json-str">"Adyen"</span>, <span class="json-str">"PayPal / Braintree"</span>, <span class="json-str">"Square (Block)"</span>],
+    <span class="json-key">"targetSearchQueries"</span>: <span class="json-str">"5 queries mapped across Google, LinkedIn, X, IG, FB"</span>,
+    <span class="json-key">"seoImprovement"</span>: <span class="json-str">"Keywords, title tags, meta &amp; content gaps"</span>,
+    <span class="json-key">"topServices"</span>: <span class="json-num">5</span>,
+    <span class="json-key">"targetAudience"</span>: <span class="json-str">"SaaS founders, developers &amp; enterprise CFOs"</span>
+  <span class="json-brace">}</span>
+<span class="json-brace">}</span>`
+  },
+
+  'endpoint-taskboard': {
+    statusCode: '200 OK',
+    statusClass: 'badge-success',
+    latency: '14.6 ms',
+    driver: 'Laravel 11 Eloquent + MySQL Transaction',
+    rateLimit: 'CSRF Protected (AJAX JSON)',
+    panelTitle: 'Atomic Drag-and-Drop Priority Reorder',
+    sql: `<span class="sql-kw">START TRANSACTION</span>;
+<span class="sql-comment">-- ReorderTasksRequest validated array of task IDs</span>
+<span class="sql-kw">UPDATE</span> tasks <span class="sql-kw">SET</span> priority = <span class="sql-val">1</span>, updated_at = NOW() <span class="sql-kw">WHERE</span> id = 14 <span class="sql-kw">AND</span> project_id = 3;
+<span class="sql-kw">UPDATE</span> tasks <span class="sql-kw">SET</span> priority = <span class="sql-val">2</span>, updated_at = NOW() <span class="sql-kw">WHERE</span> id = 9  <span class="sql-kw">AND</span> project_id = 3;
+<span class="sql-kw">UPDATE</span> tasks <span class="sql-kw">SET</span> priority = <span class="sql-val">3</span>, updated_at = NOW() <span class="sql-kw">WHERE</span> id = 21 <span class="sql-kw">AND</span> project_id = 3;
+<span class="sql-kw">COMMIT</span>;
+<span class="sql-comment">/* Compound index (project_id, priority) used; 11 PHPUnit tests passing */</span>`,
+    json: `<span class="json-brace">{</span>
+  <span class="json-key">"status"</span>: <span class="json-num">200</span>,
+  <span class="json-key">"success"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"app"</span>: <span class="json-str">"Taskboard · Laravel 11"</span>,
+  <span class="json-key">"project"</span>: <span class="json-str">"API Modernization"</span>,
+  <span class="json-key">"reordered"</span>: [
+    <span class="json-brace">{</span> <span class="json-key">"id"</span>: <span class="json-num">14</span>, <span class="json-key">"priority"</span>: <span class="json-num">1</span>, <span class="json-key">"title"</span>: <span class="json-str">"Add compound DB index"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"id"</span>: <span class="json-num">9</span>,  <span class="json-key">"priority"</span>: <span class="json-num">2</span>, <span class="json-key">"title"</span>: <span class="json-str">"Write feature tests"</span> <span class="json-brace">}</span>,
+    <span class="json-brace">{</span> <span class="json-key">"id"</span>: <span class="json-num">21</span>, <span class="json-key">"priority"</span>: <span class="json-num">3</span>, <span class="json-key">"title"</span>: <span class="json-str">"Deploy Vercel build"</span> <span class="json-brace">}</span>
+  ]
+<span class="json-brace">}</span>`
+  },
+
+  'endpoint-voting': {
+    statusCode: '200 OK',
+    statusClass: 'badge-success',
+    latency: '19.8 ms',
+    driver: 'Node.js + Express + MongoDB (Mongoose)',
+    rateLimit: 'JWT Bearer Auth (Voter Only)',
+    panelTitle: 'Mongoose Atomic One-Vote Enforcement',
+    sql: `<span class="sql-comment">// Guard: Admin accounts prohibited; voter can only vote once</span>
+<span class="sql-kw">if</span> (user.role === <span class="sql-val">'admin'</span> || user.isVoted) {
+    <span class="sql-kw">return</span> res.status(<span class="sql-val">403</span>).json({ error: <span class="sql-val">'Vote not permitted'</span> });
+}
+
+candidate.votes.push({ user: userId, votedAt: <span class="sql-kw">new</span> Date() });
+candidate.voteCount++;
+user.isVoted = <span class="sql-val">true</span>;
+
+<span class="sql-kw">await</span> Promise.all([candidate.save(), user.save()]);`,
+    json: `<span class="json-brace">{</span>
+  <span class="json-key">"status"</span>: <span class="json-num">200</span>,
+  <span class="json-key">"success"</span>: <span class="json-bool">true</span>,
+  <span class="json-key">"platform"</span>: <span class="json-str">"CivicVote Digital Voting Platform"</span>,
+  <span class="json-key">"message"</span>: <span class="json-str">"Ballot recorded and voter locked successfully."</span>,
+  <span class="json-key">"receipt"</span>: <span class="json-brace">{</span>
+    <span class="json-key">"candidateId"</span>: <span class="json-str">"cand_66f8a21c"</span>,
+    <span class="json-key">"voterStatus"</span>: <span class="json-str">"LOCKED_VOTED"</span>,
+    <span class="json-key">"liveVoteCount"</span>: <span class="json-num">142</span>
   <span class="json-brace">}</span>
 <span class="json-brace">}</span>`
   }
@@ -252,12 +378,27 @@ function selectEndpoint(key) {
 
   const statusElem = document.getElementById('api-status-code');
   const latencyElem = document.getElementById('api-latency');
+  const driverElem = document.getElementById('api-driver');
+  const rateLimitElem = document.getElementById('api-rate-limit');
+  const sqlTitleElem = document.getElementById('api-sql-title');
   const sqlElem = document.getElementById('api-sql-query');
   const jsonElem = document.getElementById('api-json-response');
 
   if (statusElem) {
     statusElem.textContent = data.statusCode;
     statusElem.className = `badge ${data.statusClass}`;
+  }
+
+  if (driverElem && data.driver) {
+    driverElem.textContent = data.driver;
+  }
+
+  if (rateLimitElem && data.rateLimit) {
+    rateLimitElem.textContent = data.rateLimit;
+  }
+
+  if (sqlTitleElem) {
+    sqlTitleElem.innerHTML = `<i class="fa-solid fa-database"></i> ${data.panelTitle || 'Executed MySQL Query (Optimized & Indexed)'}`;
   }
 
   if (latencyElem) {
@@ -300,18 +441,59 @@ function triggerApiCallAnimation() {
 }
 
 /* ==========================================================================
-   3. TRIGGER ENDPOINTS FROM PROJECT CARDS
+   3. TRIGGER ENDPOINTS FROM PROJECT CARDS & PROJECT FILTERS
    ========================================================================== */
+function initProjectFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card[data-category]');
+  const enterpriseGroup = document.getElementById('enterprise-projects-group');
+  const githubGroup = document.getElementById('github-projects-group');
+  const githubGrid = document.querySelector('.projects-github-grid');
+
+  if (!filterBtns.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+      let enterpriseVisible = 0;
+      let githubVisible = 0;
+
+      cards.forEach(card => {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+        const show = filter === 'all' || categories.includes(filter);
+        card.classList.toggle('is-hidden', !show);
+        if (show) {
+          if (enterpriseGroup && enterpriseGroup.contains(card)) enterpriseVisible++;
+          if (githubGroup && githubGroup.contains(card)) githubVisible++;
+        }
+      });
+
+      if (enterpriseGroup) enterpriseGroup.style.display = enterpriseVisible > 0 ? '' : 'none';
+      if (githubGroup) githubGroup.style.display = githubVisible > 0 ? '' : 'none';
+      if (githubGrid) githubGrid.classList.toggle('is-filtered', filter !== 'all');
+    });
+  });
+}
+
 function initProjectEndpointTriggers() {
   const testBtns = document.querySelectorAll('.test-endpoint-btn');
+  const endpointMap = {
+    healthcare: 'endpoint-healthcare',
+    warehouse: 'endpoint-warehouse',
+    school: 'endpoint-school',
+    omnipost: 'endpoint-omnipost',
+    analysis: 'endpoint-analysis',
+    taskboard: 'endpoint-taskboard',
+    voting: 'endpoint-voting'
+  };
 
   testBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const type = btn.getAttribute('data-endpoint');
-      let targetKey = 'endpoint-healthcare';
-
-      if (type === 'warehouse') targetKey = 'endpoint-warehouse';
-      if (type === 'school') targetKey = 'endpoint-school';
+      const targetKey = endpointMap[type] || 'endpoint-healthcare';
 
       selectEndpoint(targetKey);
 

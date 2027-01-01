@@ -1,16 +1,16 @@
 # Bharidey Saranya — Developer Portfolio 🚀
 
-> Modern, responsive, dark-mode personal portfolio engineered for **Bharidey Saranya**, PHP Backend Developer & Database Specialist.
+> Modern, responsive, dark-mode personal portfolio engineered for **Bharidey Saranya**, PHP & Application Developer.
 
-![Backend Architecture](assets/backend_hero.jpg)
+![Application Architecture](assets/backend_hero.jpg)
 
 ## 🌟 Highlights
 - **Showcase Experience**: Highlights 2+ years of production experience at **Medicover** (Techpro Enterprise Healthcare Platform) and **Insource Software** (Ashraya & SVS Warehouse Management Systems).
-- **Interactive API Playground**: An embedded RESTful API inspector allowing recruiters to test mock backend endpoints (`GET /api/v1/patient-indent`, `POST /api/v1/warehouse/grn`, etc.) with real SQL query breakdowns and JSON payloads.
-- **Role-Based Projects**: Featured full-stack **School Management System** (Node.js, Express, MySQL) with link to your GitHub repository.
-- **Zero-Dependency Architecture**: Built using pure semantic HTML5, modern CSS3 (glassmorphism & gradients), and modular ES6 JavaScript. Ready for instant GitHub Pages deployment with zero build steps!
-- **Interactive Resume Modal**: One-click printable & downloadable resume formatted identically to your official CV.
-- **Instant Contact Channels**: Quick-copy email, phone, and direct `mailto` integration.
+- **5 Live GitHub Projects**: Filterable showcase featuring **OMNIPOST-AI** (Python/FastAPI), **AI Website Link Analysis API** (FastAPI + Google Gemini), **Taskboard** (Laravel 11 + MySQL), **AcademiaPro** (React + Node + Prisma), and **CivicVote** (Node + MongoDB) with direct GitHub and Vercel live links.
+- **Interactive API Playground**: An embedded RESTful API inspector with 8 simulated endpoints spanning PHP/MySQL, Laravel 11, FastAPI AI pipelines, and Node.js.
+- **Zero-Dependency Architecture**: Built using pure semantic HTML5, modern CSS3 (glassmorphism & gradients), and modular ES6 JavaScript.
+- **Interactive Resume Modal**: One-click printable & downloadable resume including LinkedIn, GitHub, and all deployed projects.
+- **Instant Contact Channels**: Quick-copy email, phone, LinkedIn, GitHub, and Gmail integration.
 
 ---
 
@@ -38,7 +38,7 @@ git init
 git add .
 
 # Create initial commit
-git commit -m "Initial commit: Bharidey Saranya Backend Developer Portfolio"
+git commit -m "Initial commit: Bharidey Saranya PHP & Application Developer Portfolio"
 ```
 
 ### Step 2: Create a New Repository on GitHub
